@@ -1,18 +1,25 @@
-# 🛰️ Satellite-to-Map Image Translation using Pix2Pix GAN
+<h1 align="center">🛰️ Satellite-to-Map Image Translation using Pix2Pix GAN</h1>
+
+<p align="center">
+A Deep Learning framework for translating satellite imagery into map representations using <b>Pix2Pix Conditional GAN</b>, integrated with terrain analysis and an interactive Streamlit application.
+</p>
 
 <p align="center">
 
-![Python](https://img.shields.io/badge/Python-3.10+-blue?logo=python&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-2.7.0-red?logo=pytorch)
-![TorchVision](https://img.shields.io/badge/TorchVision-0.22.0-orange)
-![Streamlit](https://img.shields.io/badge/Streamlit-1.45.0-FF4B4B?logo=streamlit&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-green)
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.7.0-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
+![TorchVision](https://img.shields.io/badge/TorchVision-0.22.0-FF6F00?style=for-the-badge)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.45.0-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-2EA44F?style=for-the-badge)
 
 </p>
 
 <p align="center">
-<b>Deep Learning | Conditional GAN | Pix2Pix | Remote Sensing | Satellite Image Translation</b>
+
+**Deep Learning • Conditional GAN • Pix2Pix • Image-to-Image Translation • Remote Sensing • Terrain Analysis**
+
 </p>
+
 
 ---
 
@@ -325,82 +332,124 @@ The deployed application allows users to:
 
 ---
 
-# 📸 Results
+# 📸 Results and Demonstration
 
-The Pix2Pix GAN successfully translates satellite imagery into map representations while preserving important spatial features. The generated maps are further processed to estimate land-cover characteristics and provide terrain-specific insights.
+The proposed Pix2Pix GAN successfully translates satellite imagery into structured map representations while preserving roads, buildings, water bodies, and vegetation. The generated maps are further analyzed to estimate land-cover distribution and provide terrain-specific environmental insights.
 
 ---
 
-## 🖼️ Streamlit Application
+# 🌍 Interactive Streamlit Application
 
-The application provides an interactive interface where users can upload satellite images and instantly generate corresponding map images along with terrain analysis.
+The project is deployed as an interactive Streamlit application named **EarthScope: Satellite Terrain Analyzer**.
 
 <p align="center">
-    <img src="screenshots/streamlit_home.png" width="900">
+<img src="screenshots/streamlit_home.png" width="100%">
 </p>
+
+The application enables users to:
+
+- 📤 Upload satellite images
+- 🛰️ Generate map translations using the trained Pix2Pix GAN
+- 🌊 Estimate water body coverage
+- 🌳 Estimate vegetation coverage
+- 🏙️ Estimate urban area coverage
+- 🌍 Classify terrain type
+- 💡 Generate environmental recommendations
+
+The interface provides an end-to-end workflow, allowing users to visualize generated maps and terrain analytics in real time through an intuitive web interface.
 
 ---
 
-## 🗺️ Generated Map Samples
+# 🗺️ Satellite-to-Map Translation Results
 
-The following examples illustrate the generated map outputs produced by the trained Pix2Pix model.
+The following examples compare the **input satellite image**, **ground truth map**, and the **generated map** produced by the trained Pix2Pix model.
 
 <p align="center">
-    <img src="screenshots/generated_maps.png" width="900">
+<img src="screenshots/stitched_generated_maps_vertical.png" width="100%">
 </p>
 
-### Highlights
+### Observations
 
-- High-quality satellite-to-map translation
-- Preservation of road networks
-- Accurate building layouts
-- Clear land-cover representation
-- Smooth image generation
+- Road networks are accurately reconstructed.
+- Urban blocks closely resemble the reference maps.
+- Coastlines and water boundaries are preserved.
+- Major structural features remain consistent across predictions.
+- Generated outputs demonstrate realistic map synthesis while maintaining spatial continuity.
+
+These qualitative results illustrate the capability of Pix2Pix GAN to learn the mapping between satellite imagery and cartographic representations.
 
 ---
 
-## 🌊 Water & Vegetation Analysis
+# 🌊 Water Mask Evaluation
 
-The generated map is processed to estimate water and vegetation coverage using color-based segmentation techniques.
+To evaluate terrain understanding, water regions are extracted from both the ground truth maps and the generated maps using color-based segmentation.
 
 <p align="center">
-    <img src="screenshots/water_mask.png" width="700">
+<img src="screenshots/water%20mask.png" width="100%">
 </p>
 
-The application computes:
+The comparison includes:
 
-- Water Percentage
-- Vegetation Percentage
-- Urban Area Percentage
-- Terrain Type
+- Input satellite image
+- Ground truth map
+- Generated map
+- Ground truth water mask
+- Predicted water mask
 
-These estimates assist in environmental monitoring and geographic interpretation.
+### Analysis
+
+The generated water mask closely follows the coastline observed in the reference map.
+
+For the illustrated example:
+
+- Ground Truth Water Coverage: **76.58%**
+- Generated Water Coverage: **77.69%**
+
+The close agreement between the two measurements demonstrates that the generated map preserves important hydrological structures and supports reliable land-cover estimation.
 
 ---
 
-## 💡 Terrain Recommendations
+# 🌍 Terrain Analysis and Environmental Recommendations
 
-Beyond image translation, the application performs rule-based terrain interpretation.
+The generated maps are further processed to estimate terrain characteristics and provide context-aware environmental insights.
 
-Example outputs include:
+<p align="center">
+<img src="screenshots/streamlit-ui%20recommendations.png" width="100%">
+</p>
 
-- 🌊 Coastal Urban Zone
-- 🏙️ Highly Urbanized Area
-- 🌳 Vegetation Area
-- 🌿 Mixed Terrain
-- 🏞️ Transitional Vegetation Area
+The application estimates:
 
-Based on the predicted terrain, the application provides environmental recommendations related to:
+- 🌊 Water Coverage
+- 🌳 Vegetation Coverage
+- 🏙️ Urban Coverage
+- 🌍 Terrain Classification
+
+Based on these measurements, the system automatically generates recommendations related to:
 
 - Water conservation
+- Urban planning
 - Flood preparedness
 - Vegetation management
-- Sustainable urban planning
-- Environmental monitoring
+- Environmental sustainability
 
-<p align="center">
-    <img src="screenshots/recommendations.png" width="900">
-</p>
+For the example shown above, the analyzed scene is classified as a **Highly Urbanized Area**, indicating dominant built-up regions with negligible vegetation and water coverage. The system therefore recommends sustainable water management practices and monitoring of urban heat island effects.
+
+---
+
+# 📊 Overall Outcomes
+
+The developed framework successfully integrates:
+
+- Pix2Pix Conditional GAN for image translation
+- U-Net Generator
+- PatchGAN Discriminator
+- Automatic terrain classification
+- Water body estimation
+- Land-cover analysis
+- Environmental recommendation engine
+- Interactive Streamlit deployment
+
+The project demonstrates how deep learning-based image translation can be extended beyond visual synthesis to support practical environmental interpretation and decision-making.
 
 ---
 
