@@ -1,0 +1,9 @@
+torch==2.7.0
+torchvision==0.22.0
+streamlit==1.45.0
+numpy==1.26.4
+Pillow==10.4.0
+scipy==1.14.1
+matplotlib==3.9.2
+notebook>=7.0.0
+ipykernel>=6.0.0
